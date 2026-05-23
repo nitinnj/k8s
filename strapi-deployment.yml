@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: strapi
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: strapi
+
+  template:
+    metadata:
+      labels:
+        app: strapi
+
+    spec:
+      containers:
+      - name: strapi
+        image: deployments-strapi:latest
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 1337
